@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  ArrowRight,
   Award,
   BookOpen,
   Briefcase,
@@ -395,6 +396,28 @@ export function PortfolioDetails({ skills, experience, education, certifications
         </section>
       )}
     </>
+  )
+}
+
+export function PortfolioTeaser({ profile, loading, onNavigate }) {
+  if (loading || !profile) return null
+  return (
+    <section className="landing-section pf-section pf-teaser-section">
+      <div className="pf-teaser-card">
+        {profile.profile_image_url && (
+          <img src={profile.profile_image_url} alt={profile.full_name || 'Profile'} className="pf-teaser-avatar" loading="lazy" />
+        )}
+        <div className="pf-teaser-copy">
+          <p className="pf-teaser-eyebrow">ABOUT ME</p>
+          <h2>{profile.full_name}</h2>
+          {profile.tagline && <span className="pf-teaser-tagline">{profile.tagline}</span>}
+          {profile.bio && <p>{profile.bio}</p>}
+        </div>
+        <button type="button" className="pf-btn pf-btn-primary pf-teaser-cta" onClick={() => onNavigate('/about')}>
+          Explore my full profile <ArrowRight size={16} />
+        </button>
+      </div>
+    </section>
   )
 }
 

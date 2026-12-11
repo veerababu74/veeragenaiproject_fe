@@ -5,6 +5,7 @@ import AdminPanel from './features/admin/AdminPanel'
 import AuthPanel from './features/auth/AuthPanel'
 import BlogPanel from './features/blog/BlogPanel'
 import LandingPage from './features/landing/LandingPage'
+import AboutPage from './features/portfolio/AboutPage'
 import ProfilePanel from './features/profile/ProfilePanel'
 import ProjectsPanel from './features/projects/ProjectsPanel'
 import { api } from './lib/api'
@@ -12,6 +13,8 @@ import './App.css'
 
 const PUBLIC_ROUTES = { '/login': 'login', '/register': 'register' }
 const WORKSPACE_ROUTES = { '/projects': 'projects', '/admin': 'admin', '/profile': 'profile', '/blog': 'blog' }
+// Public pages that sit outside the workspace but are not the landing page.
+const PUBLIC_PAGE_ROUTES = { '/about': 'about' }
 const PROJECT_ROUTES = { '/projects/basic-chat': 'basic-chat', '/projects/basic-rag': 'basic-rag', '/projects/advanced-rag': 'advanced-rag', '/projects/google-workspace-agent': 'google-workspace-agent', '/projects/chunking-lab': 'chunking-lab', '/projects/graph-rag': 'graph-rag', '/projects/agent-orchestration': 'agent-orchestration', '/projects/simple-agent': 'simple-agent', '/projects/inside-llm': 'inside-llm', '/projects/embed-lab': 'embed-lab', '/projects/decode-lab': 'decode-lab', '/projects/guard-lab': 'guard-lab', '/projects/marketing-copilot': 'marketing-copilot', '/projects/interview-agent': 'interview-agent' }
 
 function App() {
@@ -34,6 +37,8 @@ function App() {
       if (PUBLIC_ROUTES[path]) {
         setAuthView(PUBLIC_ROUTES[path])
         setPublicView('auth')
+      } else if (PUBLIC_PAGE_ROUTES[path]) {
+        setPublicView(PUBLIC_PAGE_ROUTES[path])
       } else if (PROJECT_ROUTES[path]) {
         setPublicView('workspace')
         setWorkspaceView('projects')
@@ -102,6 +107,8 @@ function App() {
   }
 
   if (user === undefined) return <main className="session-loading"><Sparkles size={24} /> Veera AI</main>
+
+  if (publicView === 'about') return <AboutPage authenticated={Boolean(user)} onLogin={() => showAuth('login')} onRegister={() => showAuth('register')} onOpenWorkspace={() => openWorkspace('projects')} onNavigate={navigate} />
 
   if (publicView === 'landing') return <LandingPage authenticated={Boolean(user)} onLogin={() => showAuth('login')} onRegister={() => showAuth('register')} onOpenWorkspace={() => openWorkspace('projects')} onNavigate={navigate} />
 

@@ -518,6 +518,57 @@ a.pf-info-item:hover { border-color: var(--royal); }
 .pf-cert-link:hover { text-decoration: underline; }
 .pf-muted-note { color: var(--muted); font-size: 14px; }
 
+/* Landing teaser that links to the full About Me page */
+.pf-teaser-section { padding-top: 90px; }
+.pf-teaser-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  padding: 30px 34px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 14px 38px rgba(26, 26, 46, .07);
+}
+.pf-teaser-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--ice);
+  box-shadow: 0 10px 26px rgba(46, 76, 245, .2);
+}
+.pf-teaser-eyebrow {
+  margin: 0 0 8px;
+  color: var(--royal);
+  font-size: 11px;
+  font-weight: 800;
+}
+.pf-teaser-copy h2 {
+  margin: 0;
+  font: 700 clamp(24px, 3vw, 32px)/1.15 'Manrope', sans-serif;
+  color: var(--navy);
+}
+.pf-teaser-tagline {
+  display: block;
+  margin-top: 6px;
+  color: var(--royal);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pf-teaser-copy > p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.pf-teaser-cta { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .pf-teaser-card { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 24px; }
+  .pf-teaser-avatar { width: 92px; height: 92px; }
+}
+
 /* Contact */
 .pf-contact-grid {
   display: grid;
