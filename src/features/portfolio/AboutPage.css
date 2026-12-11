@@ -62,17 +62,29 @@
   background: var(--white);
   color: var(--royal);
 }
-.about-nav-links { display: flex; gap: 4px; }
+.about-nav-links { display: flex; align-items: center; gap: 4px; }
 .about-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 9px 12px;
   border-radius: 5px;
   color: #e5e9fa;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
   transition: background .2s ease, color .2s ease;
 }
 .about-nav-links a:hover { color: var(--white); background: rgba(255, 255, 255, .1); }
+.about-nav-links a.about-nav-projects {
+  background: rgba(93, 123, 255, .2);
+  border: 1px solid rgba(147, 168, 255, .38);
+  color: var(--white);
+}
+.about-nav-links a.about-nav-projects:hover {
+  background: rgba(93, 123, 255, .36);
+}
 .about-nav-actions {
   justify-self: end;
   display: flex;
@@ -330,10 +342,13 @@
   box-shadow: 0 10px 26px rgba(5, 8, 20, .35);
   animation: aboutFloat 6s ease-in-out infinite;
 }
-.about-chip.chip-a { top: 2%; left: -14%; animation-delay: -1s; }
-.about-chip.chip-b { top: 38%; right: -18%; animation-delay: -3s; }
-.about-chip.chip-c { bottom: 12%; left: -18%; animation-delay: -2s; }
-.about-chip.chip-d { bottom: -4%; right: -2%; animation-delay: -4.5s; }
+.about-chip.chip-a { top: 4%; left: -16%; animation-delay: -1s; }
+.about-chip.chip-e { top: -8%; left: 34%; animation-delay: -2.4s; }
+.about-chip.chip-g { top: 6%; right: -20%; animation-delay: -3.8s; }
+.about-chip.chip-f { top: 44%; left: -22%; animation-delay: -1.7s; }
+.about-chip.chip-b { top: 46%; right: -22%; animation-delay: -3s; }
+.about-chip.chip-c { bottom: 8%; left: -14%; animation-delay: -2s; }
+.about-chip.chip-d { bottom: -4%; right: -4%; animation-delay: -4.5s; }
 
 /* ─── Stats bar ─────────────────────────────────────────────── */
 .about-stats-bar {
@@ -672,8 +687,8 @@
   .about-nav-actions button:not(.about-nav-primary):not(.about-nav-resume) { display: none; }
   .about-brand { font-size: 13px; }
   .about-story-card { padding: 20px; }
-  .about-chip.chip-a, .about-chip.chip-c { left: -4%; }
-  .about-chip.chip-b, .about-chip.chip-d { right: -4%; }
+  .about-chip.chip-a, .about-chip.chip-c, .about-chip.chip-f { left: -6%; }
+  .about-chip.chip-b, .about-chip.chip-d, .about-chip.chip-g { right: -6%; }
   .resume-modal { padding: 10px; }
   .resume-modal-panel { height: 90vh; }
   .resume-fab { left: 14px; bottom: 14px; }

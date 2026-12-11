@@ -115,11 +115,24 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
           {name || 'Veera AI'}
         </a>
         <div className="about-nav-links">
+          <a
+            href="/#projects"
+            className="about-nav-projects"
+            onClick={(event) => { event.preventDefault(); onNavigate('/#projects') }}
+          >
+            <Layers3 size={14} /> Projects
+          </a>
           <a href="#about">Story</a>
           <a href="#skills">Skills</a>
           <a href="#experience">Experience</a>
           <a href="#education">Education</a>
           <a href="#contact">Contact</a>
+          <a
+            href="/#blog"
+            onClick={(event) => { event.preventDefault(); onNavigate('/#blog') }}
+          >
+            Blog
+          </a>
         </div>
         <div className="about-nav-actions">
           {ready && hasResume && (
@@ -193,7 +206,7 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
                   <button
                     type="button"
                     className="about-hero-btn secondary"
-                    onClick={() => (authenticated ? onOpenWorkspace() : onNavigate('/'))}
+                    onClick={() => (authenticated ? onOpenWorkspace() : onNavigate('/#projects'))}
                   >
                     {authenticated ? 'Explore GenAI Workspace' : 'Explore GenAI Projects'} <ArrowRight size={16} />
                   </button>
@@ -221,6 +234,9 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
                     <div className="about-hero-portrait placeholder"><UserRound size={64} /></div>
                   )}
                   <span className="about-chip chip-a">Azure AI</span>
+                  <span className="about-chip chip-e">Python</span>
+                  <span className="about-chip chip-g">Agentic AI</span>
+                  <span className="about-chip chip-f">FastAPI</span>
                   <span className="about-chip chip-b">LangGraph</span>
                   <span className="about-chip chip-c">RAG</span>
                   <span className="about-chip chip-d">MCP</span>

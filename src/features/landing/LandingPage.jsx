@@ -148,6 +148,14 @@ export default function LandingPage({ authenticated = false, onLogin, onRegister
     return () => window.clearInterval(timer)
   }, [content])
 
+  useEffect(() => {
+    if (!content || !window.location.hash) return undefined
+    const target = document.getElementById(window.location.hash.slice(1))
+    if (!target) return undefined
+    const timer = setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120)
+    return () => clearTimeout(timer)
+  }, [content])
+
 
   if (contentError) return (
     <main className="landing-error">
