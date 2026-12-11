@@ -1,11 +1,11 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   Award,
   Briefcase,
   CircuitBoard,
   Download,
-  Eye,
+  FileText,
   Globe,
   Layers3,
   Mail,
@@ -16,7 +16,10 @@ import {
 } from 'lucide-react'
 import '../landing/LandingPage.css'
 import PortfolioChatbot from './PortfolioChatbot'
+import ResumeModal from './ResumeModal'
 import { PortfolioContact, PortfolioDetails } from './PortfolioSections'
+import { StatCard, Typewriter } from './motion'
+import { useRevealOnScroll } from './useMotion'
 import { usePortfolioData } from './usePortfolioData'
 import './AboutPage.css'
 
@@ -50,11 +53,19 @@ function TwitterIcon() {
 export default function AboutPage({ authenticated = false, onLogin, onRegister, onOpenWorkspace, onNavigate }) {
   const portfolio = usePortfolioData()
   const { profile, about, skills, experience, education, certifications } = portfolio
+  const ready = !portfolio.loading && !portfolio.error
+  const [resumeOpen, setResumeOpen] = useState(false)
+  const closeResume = useCallback(() => setResumeOpen(false), [])
+  const progressRef = useRef(null)
+  const heroRef = useRef(null)
+
   const name = profile?.full_name
   const heroImage = profile?.profile_image_url || about?.image_url
-  const taglines = profile?.tagline
-    ? profile.tagline.split('|').map((t) => t.trim()).filter(Boolean)
-    : []
+  const resumeView = profile?.resume_view_url || profile?.resume_download_url || ''
+  const resumeDownload = profile?.resume_download_url || profile?.resume_view_url || ''
+  const hasResume = Boolean(resumeView)
+  const tagline = profile?.tagline || 'Generative AI Engineer | Python | LangChain & RAG'
+  const letters = (name || 'Veera AI').split('')
 
   const socials = [
     { url: profile?.github_url, icon: GithubIcon, label: 'GitHub' },
@@ -63,8 +74,41 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
     { url: profile?.website_url, icon: Globe, label: 'Website' },
   ].filter((item) => item.url)
 
+  useRevealOnScroll(ready)
+
+  // Reading progress bar: writes straight to the DOM so scrolling never re-renders the page.
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const ratio = max > 0 ? window.scrollY / max : 0
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${ratio})`
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Honour links such as /about#about once the sections exist.
+  useEffect(() => {
+    if (!ready || !window.location.hash) return undefined
+    const target = document.getElementById(window.location.hash.slice(1))
+    if (!target) return undefined
+    const timer = setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150)
+    return () => clearTimeout(timer)
+  }, [ready])
+
+  function handleHeroMove(event) {
+    const hero = heroRef.current
+    if (!hero) return
+    const rect = hero.getBoundingClientRect()
+    hero.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+    hero.style.setProperty('--my', `${event.clientY - rect.top}px`)
+  }
+
   return (
     <main className="landing-page about-page">
+      <div className="about-progress" ref={progressRef} aria-hidden="true" />
+
       <nav className="about-nav" aria-label="About page navigation">
         <a
           href="/"
@@ -82,9 +126,11 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
           <a href="#contact">Contact</a>
         </div>
         <div className="about-nav-actions">
-          <button type="button" className="about-nav-home" onClick={() => onNavigate('/')}>
-            <ArrowLeft size={15} /> Home
-          </button>
+          {ready && hasResume && (
+            <button type="button" className="about-nav-resume" onClick={() => setResumeOpen(true)}>
+              <FileText size={15} /> Resume
+            </button>
+          )}
           {authenticated ? (
             <button type="button" className="about-nav-primary" onClick={onOpenWorkspace}>
               Open workspace <ArrowRight size={15} />
@@ -112,30 +158,35 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
         </div>
       )}
 
-      {!portfolio.loading && !portfolio.error && (
+      {ready && (
         <>
-          <section className="about-hero">
-            <div className="about-hero-glow" aria-hidden="true" />
+          <section className="about-hero" ref={heroRef} onMouseMove={handleHeroMove}>
+            <div className="about-hero-dots" aria-hidden="true" />
+            <div className="about-orb orb-a" aria-hidden="true" />
+            <div className="about-orb orb-b" aria-hidden="true" />
+
             <div className="about-hero-inner">
               <div className="about-hero-copy">
                 <p className="about-hero-eyebrow"><Sparkles size={14} /> ABOUT THE BUILDER</p>
-                <h1>{name || 'Veera AI'}</h1>
-                {taglines.length > 0 && (
-                  <div className="about-hero-tags">
-                    {taglines.map((tag) => <span key={tag}>{tag}</span>)}
-                  </div>
-                )}
+                <h1 className="about-name" aria-label={name || 'Veera AI'}>
+                  {letters.map((ch, i) => (
+                    <span key={i} style={{ '--i': i }} aria-hidden="true">{ch === ' ' ? '\u00A0' : ch}</span>
+                  ))}
+                </h1>
+                <p className="about-typed-line">
+                  <Typewriter source={tagline} className="about-typed" />
+                </p>
                 {profile?.bio && <p className="about-hero-lead">{profile.bio}</p>}
 
                 <div className="about-hero-actions">
-                  {profile?.resume_view_url && (
-                    <a href={profile.resume_view_url} target="_blank" rel="noreferrer" className="about-hero-btn primary">
-                      <Eye size={16} /> View Resume
-                    </a>
+                  {hasResume && (
+                    <button type="button" className="about-hero-btn primary" onClick={() => setResumeOpen(true)}>
+                      <FileText size={16} /> View Resume
+                    </button>
                   )}
-                  {profile?.resume_download_url && (
-                    <a href={profile.resume_download_url} target="_blank" rel="noreferrer" className="about-hero-btn secondary">
-                      <Download size={16} /> Download Resume
+                  {resumeDownload && (
+                    <a href={resumeDownload} target="_blank" rel="noreferrer" className="about-hero-btn secondary">
+                      <Download size={16} /> Download PDF
                     </a>
                   )}
                   <button
@@ -159,41 +210,52 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
               </div>
 
               <div className="about-hero-visual">
-                {heroImage ? (
-                  <div className="about-hero-portrait">
-                    <img src={heroImage} alt={name || 'Profile'} />
-                  </div>
-                ) : (
-                  <div className="about-hero-portrait placeholder"><UserRound size={64} /></div>
-                )}
+                <div className="about-portrait-wrap">
+                  <div className="about-portrait-ring" aria-hidden="true" />
+                  {heroImage ? (
+                    <div className="about-hero-portrait">
+                      <img src={heroImage} alt={name || 'Profile'} />
+                    </div>
+                  ) : (
+                    <div className="about-hero-portrait placeholder"><UserRound size={64} /></div>
+                  )}
+                  <span className="about-chip chip-a">Azure AI</span>
+                  <span className="about-chip chip-b">LangGraph</span>
+                  <span className="about-chip chip-c">RAG</span>
+                  <span className="about-chip chip-d">MCP</span>
+                </div>
               </div>
             </div>
           </section>
 
           <section className="about-stats-bar" aria-label="Profile highlights">
-            <div>
-              <Layers3 size={18} />
-              <strong>{skills.length}+</strong>
-              <span>Technical skills</span>
-            </div>
-            <div>
-              <Briefcase size={18} />
-              <strong>{experience.length}</strong>
-              <span>Professional roles</span>
-            </div>
-            <div>
-              <Award size={18} />
-              <strong>{certifications.length}</strong>
-              <span>Certifications</span>
-            </div>
-            <div>
-              <MapPin size={18} />
-              <strong>{profile?.location || 'India'}</strong>
-              <span>Based in</span>
-            </div>
+            <StatCard icon={Layers3} value={skills.length} suffix="+" label="Technical skills" delay={0} />
+            <StatCard icon={Briefcase} value={experience.length} label="Professional roles" delay={120} />
+            <StatCard icon={Award} value={certifications.length} label="Certifications" delay={240} />
+            <StatCard icon={MapPin} value={profile?.location || 'India'} label="Based in" delay={360} />
           </section>
 
-          <section className="landing-section pf-section about-story-section" id="about">
+          {hasResume && (
+            <section className="about-resume-banner" data-reveal>
+              <div className="about-resume-icon"><FileText size={26} /></div>
+              <div>
+                <h2>Want the full story on paper?</h2>
+                <p>Open my latest resume for complete experience, skills, and certifications.</p>
+              </div>
+              <div className="about-resume-actions">
+                <button type="button" className="about-hero-btn primary" onClick={() => setResumeOpen(true)}>
+                  <FileText size={16} /> View Resume
+                </button>
+                {resumeDownload && (
+                  <a href={resumeDownload} target="_blank" rel="noreferrer" className="about-hero-btn secondary">
+                    <Download size={16} /> Download
+                  </a>
+                )}
+              </div>
+            </section>
+          )}
+
+          <section id="about" className="landing-section pf-section about-story-section" data-reveal>
             <header className="landing-section-heading">
               <div>
                 <p>MY STORY</p>
@@ -263,6 +325,20 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
         <span>© {new Date().getFullYear()} {name || 'Veera AI'}. Built with Veera AI.</span>
         <button type="button" onClick={() => onNavigate('/')}>Back to home <ArrowRight size={14} /></button>
       </footer>
+
+      {ready && hasResume && (
+        <button type="button" className="resume-fab" onClick={() => setResumeOpen(true)}>
+          <FileText size={18} /> Resume
+        </button>
+      )}
+
+      <ResumeModal
+        open={resumeOpen}
+        onClose={closeResume}
+        viewUrl={resumeView}
+        downloadUrl={resumeDownload}
+        name={name}
+      />
 
       <PortfolioChatbot settings={portfolio.settings} />
     </main>

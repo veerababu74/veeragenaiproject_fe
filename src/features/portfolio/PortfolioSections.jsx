@@ -201,7 +201,7 @@ export function PortfolioDetails({ skills, experience, education, certifications
   return (
     <>
       {hasSkills && (
-        <section className="landing-section pf-section" id="skills">
+        <section className="landing-section pf-section" id="skills" data-reveal>
           <header className="landing-section-heading">
             <div>
               <p>SKILLS &amp; TECHNOLOGIES</p>
@@ -245,7 +245,7 @@ export function PortfolioDetails({ skills, experience, education, certifications
       )}
 
       {hasExperience && (
-        <section className="landing-section pf-section" id="experience">
+        <section className="landing-section pf-section" id="experience" data-reveal>
           <header className="landing-section-heading">
             <div>
               <p>EXPERIENCE</p>
@@ -318,7 +318,7 @@ export function PortfolioDetails({ skills, experience, education, certifications
       )}
 
       {hasEduOrCerts && (
-        <section className="landing-section pf-section" id="education">
+        <section className="landing-section pf-section" id="education" data-reveal>
           <header className="landing-section-heading">
             <div>
               <p>EDUCATION &amp; CERTIFICATIONS</p>
@@ -446,7 +446,7 @@ export function PortfolioContact({ profile }) {
   }
 
   return (
-    <section className="landing-section pf-section pf-contact-section" id="contact">
+    <section className="landing-section pf-section pf-contact-section" id="contact" data-reveal>
       <header className="landing-section-heading">
         <div>
           <p>GET IN TOUCH</p>
