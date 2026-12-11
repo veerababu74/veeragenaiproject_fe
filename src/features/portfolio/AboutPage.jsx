@@ -349,12 +349,6 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
         <button type="button" onClick={() => onNavigate('/')}>Back to home <ArrowRight size={14} /></button>
       </footer>
 
-      {ready && hasResume && (
-        <a href={resumeView} target="_blank" rel="noopener noreferrer" className="resume-fab">
-          <FileText size={18} /> See My Resume
-        </a>
-      )}
-
       <PortfolioChatbot settings={portfolio.settings} />
     </main>
   )

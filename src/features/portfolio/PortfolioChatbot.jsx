@@ -159,10 +159,17 @@ export default function PortfolioChatbot({ settings }) {
         type="button"
         className={`pf-chatbot-toggle ${open ? 'open' : ''}`}
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? 'Close portfolio assistant' : 'Open portfolio assistant'}
-        title={botName}
+        aria-label={open ? 'Close Ask Veera chat' : 'Open Ask Veera chat'}
+        title="Ask Veera"
       >
-        {open ? <X size={22} /> : <MessageCircle size={22} />}
+        {open ? (
+          <X size={20} />
+        ) : (
+          <>
+            <MessageCircle size={19} />
+            <span>Ask Veera</span>
+          </>
+        )}
       </button>
     </div>
   )

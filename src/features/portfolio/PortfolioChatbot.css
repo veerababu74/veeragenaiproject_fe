@@ -5,19 +5,28 @@
   z-index: 40;
 }
 .pf-chatbot-toggle {
-  width: 54px;
-  height: 54px;
-  display: grid;
-  place-items: center;
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 50%;
-  background: var(--royal);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #5d7bff, var(--royal));
   color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
   box-shadow: 0 12px 28px rgba(46, 76, 245, .36);
   transition: transform .18s ease, box-shadow .18s ease;
 }
+.pf-chatbot-toggle.open {
+  width: 50px;
+  padding: 0;
+}
 .pf-chatbot-toggle:hover {
-  transform: scale(1.06);
+  transform: translateY(-2px) scale(1.03);
   box-shadow: 0 16px 34px rgba(46, 76, 245, .44);
 }
 .pf-chatbot-window {
