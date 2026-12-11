@@ -43,6 +43,7 @@ projects_be          backend                agents_be              be2
 | `agent_orchestration_backend` | `https://veeragenaiproject-agent-orchestation.fastapicloud.dev` | `/orchestrator-api` | 8003 | `VITE_ORCHESTRATOR_API_URL` |
 | `veeragenaiproject_agents_be` | `https://veeragenaiproject-agents-be.fastapicloud.dev` | `/agents-api` | 8004 | `VITE_AGENTS_API_URL` |
 | `veeragenaiproject_be2` | `https://veeragenaiproject-be2.vercel.app` | `/labs-api` | 8001 | `VITE_LABS_API_URL` |
+| `veeraportfoliobe` | `https://veeraportfoliobe.vercel.app` | `/portfolio-api` | — (deployed) | `VITE_PORTFOLIO_API_URL` |
 
 **Naming convention:** one path prefix, one variable and one local port per
 *backend* — never per feature. The prefix is `/<backend>-api`, the variable is

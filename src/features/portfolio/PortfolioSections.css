@@ -1,0 +1,620 @@
+.pf-section { padding: 84px 0 24px; scroll-margin-top: 32px; }
+.pf-about-section { padding-top: 96px; }
+.pf-contact-section { padding-bottom: 56px; }
+
+/* About Card */
+.pf-about-card {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 36px;
+  margin-top: 36px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 14px 38px rgba(26, 26, 46, .07);
+}
+.pf-about-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding-right: 28px;
+  border-right: 1px solid var(--line);
+}
+.pf-avatar-frame {
+  width: 176px;
+  height: 176px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--royal), #6f86ff);
+  box-shadow: 0 14px 32px rgba(46, 76, 245, .2);
+}
+.pf-avatar-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: var(--white);
+}
+.pf-avatar-placeholder {
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ice);
+  color: var(--royal);
+  border: 1px solid var(--line);
+}
+.pf-profile-name {
+  margin: 4px 0 0;
+  font: 700 22px/1.2 'Manrope', sans-serif;
+  color: var(--navy);
+}
+.pf-tagline-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.pf-tagline-chips span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ice);
+  border: 1px solid #d5dcf4;
+  color: var(--royal);
+  font-size: 11px;
+  font-weight: 700;
+}
+.pf-resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+.pf-btn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 15px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.pf-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.pf-btn-primary {
+  background: var(--royal);
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(46, 76, 245, .22);
+}
+.pf-btn-primary:disabled { opacity: .65; cursor: not-allowed; }
+.pf-btn-outline {
+  background: var(--white);
+  color: var(--navy);
+  border-color: #cfd7f0;
+}
+.pf-btn-outline:hover { border-color: var(--royal); color: var(--royal); }
+
+.pf-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.pf-socials.compact { justify-content: center; }
+.pf-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--ice);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+.pf-social-btn:hover {
+  border-color: var(--royal);
+  background: var(--white);
+  color: var(--royal);
+}
+
+.pf-about-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+.pf-about-desc {
+  margin: 0;
+  color: var(--navy);
+  font-size: 15.5px;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+.pf-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.pf-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--ice);
+  border: 1px solid #e1e7fa;
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pf-highlights li svg {
+  color: var(--royal);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.pf-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+}
+.pf-info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .18s ease;
+}
+a.pf-info-item:hover { border-color: var(--royal); }
+.pf-info-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--ice);
+  color: var(--royal);
+  flex-shrink: 0;
+}
+.pf-info-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.pf-info-item strong {
+  display: block;
+  color: var(--navy);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Skills */
+.pf-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 34px;
+}
+.pf-skill-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 10px 28px rgba(26, 26, 46, .05);
+}
+.pf-skill-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.pf-skill-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.pf-skill-card-head h3 {
+  margin: 0;
+  font: 700 16px 'Manrope', sans-serif;
+  color: var(--navy);
+  flex: 1;
+}
+.pf-skill-card-head small {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ice);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.pf-skill-list {
+  display: grid;
+  gap: 13px;
+}
+.pf-skill-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.pf-skill-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--navy);
+}
+.pf-skill-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.pf-skill-pct {
+  font-size: 12px;
+  font-weight: 800;
+}
+.pf-skill-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #e8edf9;
+  overflow: hidden;
+}
+.pf-skill-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width .5s ease;
+}
+
+/* Experience */
+.pf-experience-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 34px;
+}
+.pf-exp-card {
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--royal);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 10px 28px rgba(26, 26, 46, .05);
+}
+.pf-exp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pf-exp-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pf-exp-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 4px;
+}
+.pf-exp-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--ice);
+  color: var(--royal);
+  flex-shrink: 0;
+}
+.pf-exp-title-group h3 {
+  margin: 0;
+  font: 700 18px 'Manrope', sans-serif;
+  color: var(--navy);
+}
+.pf-exp-company {
+  margin: 3px 0 0;
+  color: var(--royal);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.pf-exp-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pf-exp-date {
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: var(--ice);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.pf-exp-toggle {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--navy);
+}
+.pf-exp-toggle:hover { border-color: var(--royal); color: var(--royal); }
+.pf-exp-desc {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.pf-exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+.pf-exp-tags span {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--ice);
+  border: 1px solid #d5dcf4;
+  color: var(--navy);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.pf-exp-more {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--royal);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Education & Certifications */
+.pf-edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 34px;
+}
+.pf-edu-col-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pf-edu-col-head h3 {
+  margin: 0;
+  font: 700 18px 'Manrope', sans-serif;
+  color: var(--navy);
+}
+.pf-edu-badge {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+.pf-edu-badge.academic { background: rgba(46, 76, 245, .12); color: var(--royal); }
+.pf-edu-badge.cert { background: rgba(5, 150, 105, .12); color: #059669; }
+.pf-edu-list { display: grid; gap: 14px; }
+.pf-edu-card, .pf-cert-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(26, 26, 46, .05);
+}
+.pf-edu-card-top, .pf-cert-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pf-edu-logo, .pf-cert-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  padding: 3px;
+}
+.pf-edu-card h4, .pf-cert-card h4 {
+  margin: 0;
+  font: 700 15.5px 'Manrope', sans-serif;
+  color: var(--navy);
+}
+.pf-edu-inst, .pf-cert-issuer {
+  margin: 3px 0 0;
+  color: var(--royal);
+  font-size: 13px;
+  font-weight: 700;
+}
+.pf-edu-field {
+  margin: 8px 0 0;
+  color: var(--navy);
+  font-size: 13.5px;
+}
+.pf-edu-meta-row, .pf-cert-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+.pf-edu-date {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pf-edu-grade {
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--ice);
+  color: var(--royal);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.pf-edu-desc {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.pf-cert-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.pf-cert-num {
+  font: 800 18px 'Manrope', sans-serif;
+  color: #b7c3ec;
+  flex-shrink: 0;
+}
+.pf-cert-body { flex: 1; min-width: 0; }
+.pf-cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--royal);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pf-cert-link:hover { text-decoration: underline; }
+.pf-muted-note { color: var(--muted); font-size: 14px; }
+
+/* Contact */
+.pf-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr);
+  gap: 28px;
+  margin-top: 34px;
+}
+.pf-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pf-contact-info h3 {
+  margin: 0;
+  font: 700 22px 'Manrope', sans-serif;
+  color: var(--navy);
+}
+.pf-contact-info > p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.pf-contact-cards {
+  display: grid;
+  gap: 12px;
+}
+.pf-contact-form {
+  display: grid;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 12px 32px rgba(26, 26, 46, .06);
+}
+.pf-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pf-contact-form label {
+  display: grid;
+  gap: 6px;
+}
+.pf-contact-form label span {
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.pf-contact-form input,
+.pf-contact-form textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #d5dcf4;
+  border-radius: 6px;
+  background: #fbfcff;
+  color: var(--navy);
+  font-size: 14px;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.pf-contact-form input:focus,
+.pf-contact-form textarea:focus {
+  border-color: var(--royal);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(46, 76, 245, .1);
+}
+.pf-form-status {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.pf-form-status.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.pf-form-status.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.pf-submit-btn { justify-self: start; min-width: 165px; }
+
+@media (max-width: 900px) {
+  .pf-about-card,
+  .pf-skills-grid,
+  .pf-edu-grid,
+  .pf-contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .pf-about-visual {
+    padding-right: 0;
+    padding-bottom: 24px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 600px) {
+  .pf-about-card, .pf-contact-form { padding: 20px; }
+  .pf-form-row { grid-template-columns: 1fr; }
+}

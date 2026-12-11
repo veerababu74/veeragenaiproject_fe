@@ -19,6 +19,9 @@ import {
   Workflow,
 } from 'lucide-react'
 import { api } from '../../lib/api'
+import PortfolioChatbot from '../portfolio/PortfolioChatbot'
+import { PortfolioAbout, PortfolioContact, PortfolioDetails } from '../portfolio/PortfolioSections'
+import { usePortfolioData } from '../portfolio/usePortfolioData'
 import './LandingPage.css'
 
 const ICONS = {
@@ -106,6 +109,7 @@ export default function LandingPage({ authenticated = false, onLogin, onRegister
   const deferredCategory = useDeferredValue(category)
   const deferredQuery = useDeferredValue(query)
   const deferredBlogQuery = useDeferredValue(blogQuery)
+  const portfolio = usePortfolioData()
 
   useEffect(() => {
     Promise.all([api('/landing'), api('/portfolio')])
@@ -215,10 +219,12 @@ export default function LandingPage({ authenticated = false, onLogin, onRegister
     <nav className="landing-nav" aria-label="Public navigation">
       <a className="landing-brand" href="#top"><span><CircuitBoard size={21} /></span>{content.brand_name}</a>
       <div className="landing-nav-links">
+        <a href="#about">About</a>
         <a href="#projects">{content.portfolio_nav_label}</a>
+        <a href="#experience">Experience</a>
         <a href="#capabilities">{content.capabilities_nav_label}</a>
-        <a href="#roadmap">{content.roadmap_nav_label}</a>
         <a className="landing-blog-nav-link" href="#blog"><BookOpen size={14} /> Blog</a>
+        <a href="#contact">Contact</a>
       </div>
       <div className="landing-auth-actions">
         {authenticated ? <button className="landing-register" onClick={onOpenWorkspace}>Open workspace<ArrowRight size={16} /></button> : <>
@@ -252,6 +258,8 @@ export default function LandingPage({ authenticated = false, onLogin, onRegister
     <section className="landing-metrics" aria-label="Platform highlights">
       {content.metrics.map((metric) => <div key={`${metric.value}-${metric.label}`}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
     </section>
+
+    <PortfolioAbout profile={portfolio.profile} about={portfolio.about} loading={portfolio.loading} />
 
     <section className="landing-section portfolio-section" id="projects">
       <header className="portfolio-heading">
@@ -290,6 +298,14 @@ export default function LandingPage({ authenticated = false, onLogin, onRegister
       </nav>}
       {projects.length === 0 && <div className="portfolio-empty"><Search size={26} /><h3>No matching projects</h3><p>Try another search or category.</p></div>}
     </section>
+
+    <PortfolioDetails
+      skills={portfolio.skills}
+      experience={portfolio.experience}
+      education={portfolio.education}
+      certifications={portfolio.certifications}
+      loading={portfolio.loading}
+    />
 
     <section className="landing-section capabilities-section" id="capabilities">
       <header className="landing-section-heading">
@@ -368,6 +384,8 @@ export default function LandingPage({ authenticated = false, onLogin, onRegister
       )}
     </section>
 
+    <PortfolioContact profile={portfolio.profile} />
+
     <section className="landing-cta">
       <div><Sparkles size={25} /><h2>{content.cta_title}</h2><p>{content.cta_description}</p></div>
       <button onClick={authenticated ? onOpenWorkspace : onRegister}>{authenticated ? 'Open workspace' : content.cta_button_label}<ArrowRight size={18} /></button>
@@ -378,5 +396,7 @@ export default function LandingPage({ authenticated = false, onLogin, onRegister
       <div className="footer-links">{content.footer_links.map((link) => <span key={link.label}>{linkedControl(link.href, link.label)}</span>)}</div>
       <p className="footer-copyright">{content.footer_copyright}</p>
     </footer>
+
+    <PortfolioChatbot settings={portfolio.settings} />
   </main>
 }

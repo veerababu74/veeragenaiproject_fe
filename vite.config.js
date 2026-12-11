@@ -17,6 +17,7 @@ const BACKENDS = {
   '/orchestrator-api': 'http://localhost:8003', // agent_orchestration_backend
   '/agents-api': 'http://localhost:8004',       // veeragenaiproject_agents_be
   '/labs-api': 'http://localhost:8001',         // veeragenaiproject_be2
+  '/portfolio-api': 'https://veeraportfoliobe.vercel.app', // veeraportfoliobe
 }
 
 const proxy = Object.fromEntries(
