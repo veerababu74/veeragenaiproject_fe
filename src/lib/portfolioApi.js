@@ -36,7 +36,7 @@ async function portfolioFetch(path, options = {}) {
 }
 
 export const portfolioApi = {
-  getProfile: () => portfolioFetch('/api/profile/'),
+  getProfile: () => portfolioFetch('/api/profile'),
   getAbout: () => portfolioFetch('/api/profile/about'),
   getSettings: () => portfolioFetch('/api/profile/settings'),
   getSkills: () => portfolioFetch('/api/content/skills'),
@@ -44,7 +44,7 @@ export const portfolioApi = {
   getEducation: () => portfolioFetch('/api/content/education'),
   getCertifications: () => portfolioFetch('/api/content/certifications'),
   sendContact: (payload) =>
-    portfolioFetch('/api/contact/', {
+    portfolioFetch('/api/contact', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
