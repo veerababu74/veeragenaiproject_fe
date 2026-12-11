@@ -79,7 +79,8 @@
   align-items: center;
   gap: 8px;
 }
-.about-nav-actions button {
+.about-nav-actions button,
+.about-nav-actions a {
   min-height: 38px;
   display: flex;
   align-items: center;
@@ -89,7 +90,10 @@
   border-radius: 999px;
   background: transparent;
   color: var(--white);
+  font-size: 13.5px;
   font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
 }
 .about-nav-actions .about-nav-primary { background: var(--white); color: var(--royal); border-radius: 6px; }
 .about-nav-actions .about-nav-resume {
@@ -444,6 +448,21 @@
 }
 .about-highlights-grid li:hover { transform: translateX(6px); border-color: #b9c6ff; }
 .about-highlights-grid li svg { color: var(--royal); flex-shrink: 0; margin-top: 3px; }
+.about-story-resume {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+.about-story-resume-dl {
+  background: var(--ice);
+  border-color: var(--line);
+  color: var(--navy);
+}
+.about-story-resume-dl:hover {
+  background: #e5ebff;
+  border-color: #b9c6ff;
+}
 
 /* ─── Scroll reveal ─────────────────────────────────────────── */
 .about-page [data-reveal] {
@@ -503,6 +522,7 @@
   color: var(--white);
   font-size: 14px;
   font-weight: 700;
+  text-decoration: none;
   box-shadow: 0 14px 34px rgba(46, 76, 245, .4);
   animation: aboutPulse 2.4s ease-out infinite;
   transition: transform .18s ease;

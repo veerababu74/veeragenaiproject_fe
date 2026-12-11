@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   ArrowRight,
   Award,
@@ -16,7 +16,6 @@ import {
 } from 'lucide-react'
 import '../landing/LandingPage.css'
 import PortfolioChatbot from './PortfolioChatbot'
-import ResumeModal from './ResumeModal'
 import { PortfolioContact, PortfolioDetails } from './PortfolioSections'
 import { StatCard, Typewriter } from './motion'
 import { useRevealOnScroll } from './useMotion'
@@ -54,15 +53,12 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
   const portfolio = usePortfolioData()
   const { profile, about, skills, experience, education, certifications } = portfolio
   const ready = !portfolio.loading && !portfolio.error
-  const [resumeOpen, setResumeOpen] = useState(false)
-  const closeResume = useCallback(() => setResumeOpen(false), [])
   const progressRef = useRef(null)
   const heroRef = useRef(null)
 
   const name = profile?.full_name
   const heroImage = profile?.profile_image_url || about?.image_url
   const resumeView = profile?.resume_view_url || profile?.resume_download_url || ''
-  const resumeDownload = profile?.resume_download_url || profile?.resume_view_url || ''
   const hasResume = Boolean(resumeView)
   const tagline = profile?.tagline || 'Generative AI Engineer | Python | LangChain & RAG'
   const letters = (name || 'Veera AI').split('')
@@ -127,9 +123,14 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
         </div>
         <div className="about-nav-actions">
           {ready && hasResume && (
-            <button type="button" className="about-nav-resume" onClick={() => setResumeOpen(true)}>
-              <FileText size={15} /> Resume
-            </button>
+            <a
+              href={resumeView}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="about-nav-resume"
+            >
+              <FileText size={15} /> See My Resume
+            </a>
           )}
           {authenticated ? (
             <button type="button" className="about-nav-primary" onClick={onOpenWorkspace}>
@@ -180,12 +181,12 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
 
                 <div className="about-hero-actions">
                   {hasResume && (
-                    <button type="button" className="about-hero-btn primary" onClick={() => setResumeOpen(true)}>
-                      <FileText size={16} /> View Resume
-                    </button>
+                    <a href={resumeView} target="_blank" rel="noopener noreferrer" className="about-hero-btn primary">
+                      <FileText size={16} /> See My Resume
+                    </a>
                   )}
-                  {resumeDownload && (
-                    <a href={resumeDownload} target="_blank" rel="noreferrer" className="about-hero-btn secondary">
+                  {profile?.resume_download_url && (
+                    <a href={profile.resume_download_url} target="_blank" rel="noopener noreferrer" className="about-hero-btn secondary">
                       <Download size={16} /> Download PDF
                     </a>
                   )}
@@ -243,11 +244,11 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
                 <p>Open my latest resume for complete experience, skills, and certifications.</p>
               </div>
               <div className="about-resume-actions">
-                <button type="button" className="about-hero-btn primary" onClick={() => setResumeOpen(true)}>
-                  <FileText size={16} /> View Resume
-                </button>
-                {resumeDownload && (
-                  <a href={resumeDownload} target="_blank" rel="noreferrer" className="about-hero-btn secondary">
+                <a href={resumeView} target="_blank" rel="noopener noreferrer" className="about-hero-btn primary">
+                  <FileText size={16} /> See My Resume
+                </a>
+                {profile?.resume_download_url && (
+                  <a href={profile.resume_download_url} target="_blank" rel="noopener noreferrer" className="about-hero-btn secondary">
                     <Download size={16} /> Download
                   </a>
                 )}
@@ -306,7 +307,29 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
                     </div>
                   </div>
                 )}
+                {hasResume && (
+                  <a href={resumeView} target="_blank" rel="noopener noreferrer" className="pf-info-item">
+                    <span className="pf-info-icon"><FileText size={16} /></span>
+                    <div>
+                      <small>Resume</small>
+                      <strong>See My Resume ↗</strong>
+                    </div>
+                  </a>
+                )}
               </div>
+
+              {hasResume && (
+                <div className="about-story-resume">
+                  <a href={resumeView} target="_blank" rel="noopener noreferrer" className="about-hero-btn primary">
+                    <FileText size={16} /> See My Resume
+                  </a>
+                  {profile?.resume_download_url && (
+                    <a href={profile.resume_download_url} target="_blank" rel="noopener noreferrer" className="about-hero-btn secondary about-story-resume-dl">
+                      <Download size={16} /> Download Resume
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </section>
 
@@ -327,18 +350,10 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
       </footer>
 
       {ready && hasResume && (
-        <button type="button" className="resume-fab" onClick={() => setResumeOpen(true)}>
-          <FileText size={18} /> Resume
-        </button>
+        <a href={resumeView} target="_blank" rel="noopener noreferrer" className="resume-fab">
+          <FileText size={18} /> See My Resume
+        </a>
       )}
-
-      <ResumeModal
-        open={resumeOpen}
-        onClose={closeResume}
-        viewUrl={resumeView}
-        downloadUrl={resumeDownload}
-        name={name}
-      />
 
       <PortfolioChatbot settings={portfolio.settings} />
     </main>
