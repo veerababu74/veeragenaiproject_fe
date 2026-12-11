@@ -131,7 +131,7 @@ export default function AuthPanel({ onAuthenticated, onViewChange, initialView =
     </div>}
 
     {(view === 'login' || view === 'register') && DEMO_EMAIL && DEMO_PASSWORD && <aside className="demo-credentials">
-      <div><strong>Read-only demo</strong><span>Explore every project without making changes.</span></div>
+      <div><strong>Demo account</strong><span>Explore and interact with every project in the workspace.</span></div>
       <dl><div><dt>Email</dt><dd>{DEMO_EMAIL}</dd></div><div><dt>Password</dt><dd>{DEMO_PASSWORD}</dd></div></dl>
       <button type="button" onClick={useDemoAccount} disabled={busy}>Use demo account <ArrowRight size={16} /></button>
     </aside>}

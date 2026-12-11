@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, FolderKanban, Layers3, LockKeyhole, Search, Sparkles, UserPlus } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, FolderKanban, Layers3, LockKeyhole, Search, Sparkles } from 'lucide-react'
 import { api } from '../../lib/api'
 import AdvancedRag from './AdvancedRag'
 import AgentOrchestration from './agent-orchestration/AgentOrchestration'
@@ -33,7 +33,7 @@ export default function ProjectsPanel({ user, openProject, onOpenProject, onClos
     api('/projects/catalog').then(setProjects).catch((requestError) => setError(requestError.message))
   }, [])
 
-  const ProjectComponent = user.role === 'demo' ? null : PROJECT_COMPONENTS[openProject]
+  const ProjectComponent = PROJECT_COMPONENTS[openProject]
   if (ProjectComponent) {
     return <ProjectComponent onBack={onCloseProject} />
   }
@@ -67,7 +67,7 @@ export default function ProjectsPanel({ user, openProject, onOpenProject, onClos
         const hasAccess = user.role === 'admin' || !user.blocked_projects?.includes(project.id)
         const runnable = Boolean(PROJECT_COMPONENTS[project.id])
         const external = project.project_url.startsWith('https://')
-        const canOpen = user.role !== 'demo' && hasAccess && project.status !== 'coming-soon' && (runnable || external)
+        const canOpen = hasAccess && project.status !== 'coming-soon' && (runnable || external)
         return <article className={`project-card ${project.featured ? 'featured' : ''} ${hasAccess ? '' : 'locked'}`} key={project.id}>
           <div className="project-image"><img src={project.image_url} alt={project.image_alt} />{project.featured && <span><Sparkles size={13} /> Featured</span>}</div>
           <div className="project-card-body">
@@ -80,9 +80,8 @@ export default function ProjectsPanel({ user, openProject, onOpenProject, onClos
               {canOpen && runnable && <button onClick={() => onOpenProject(project.id)}>Open project <ArrowRight size={17} /></button>}
               {canOpen && external && <a href={project.project_url} target="_blank" rel="noreferrer">Open project <ExternalLink size={16} /></a>}
               {project.status === 'coming-soon' && <button disabled><FolderKanban size={16} /> Coming soon</button>}
-              {user.role === 'demo' && project.status !== 'coming-soon' && <button onClick={onCreateAccount}><UserPlus size={16} /> Create account to interact</button>}
               {project.status !== 'coming-soon' && !hasAccess && <button disabled><LockKeyhole size={16} /> Access required</button>}
-              {user.role !== 'demo' && project.status !== 'coming-soon' && hasAccess && !canOpen && <button disabled><FolderKanban size={16} /> Preview only</button>}
+              {project.status !== 'coming-soon' && hasAccess && !canOpen && <button disabled><FolderKanban size={16} /> Preview only</button>}
             </div>
           </div>
         </article>
