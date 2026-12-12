@@ -253,43 +253,40 @@ a.pf-info-item:hover { border-color: var(--royal); }
   font-size: 11px;
   font-weight: 700;
 }
-.pf-skill-list {
-  display: grid;
-  gap: 13px;
-}
-.pf-skill-row-top {
+.pf-skill-chips {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 5px;
-  font-size: 13.5px;
-  font-weight: 600;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-.pf-skill-name {
+.pf-skill-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--skill-accent, var(--royal)) 22%, #e5e9f6);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, #ffffff, color-mix(in srgb, var(--skill-accent, var(--royal)) 8%, #f7f9ff));
   color: var(--navy);
+  box-shadow: 0 6px 16px rgba(26, 26, 46, .04);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.pf-skill-chip:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--skill-accent, var(--royal)) 45%, #d5dcf4);
+  box-shadow: 0 12px 24px rgba(26, 26, 46, .08);
+}
+.pf-skill-chip-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 .pf-skill-icon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   object-fit: contain;
-}
-.pf-skill-pct {
-  font-size: 12px;
-  font-weight: 800;
-}
-.pf-skill-track {
-  height: 7px;
-  border-radius: 999px;
-  background: #e8edf9;
-  overflow: hidden;
-}
-.pf-skill-fill {
-  height: 100%;
-  border-radius: 999px;
-  transition: width .5s ease;
+  flex-shrink: 0;
 }
 
 /* Experience */

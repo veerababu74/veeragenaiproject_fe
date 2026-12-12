@@ -215,26 +215,18 @@ export function PortfolioDetails({ skills, experience, education, certifications
               const color = SKILL_CATEGORY_COLORS[cat] || FALLBACK_COLORS[idx % FALLBACK_COLORS.length]
               const catSkills = skills.filter((s) => (s.category || 'General') === cat)
               return (
-                <article className="pf-skill-card" key={cat}>
+                <article className="pf-skill-card" key={cat} style={{ '--skill-accent': color }}>
                   <div className="pf-skill-card-head">
                     <span className="pf-skill-dot" style={{ background: color }} />
                     <h3>{cat}</h3>
-                    <small>{catSkills.length} skills</small>
+                    <small>{catSkills.length}</small>
                   </div>
-                  <div className="pf-skill-list">
+                  <div className="pf-skill-chips">
                     {catSkills.map((skill) => (
-                      <div className="pf-skill-row" key={skill.id || skill.name}>
-                        <div className="pf-skill-row-top">
-                          <span className="pf-skill-name">
-                            {skill.icon_url && <img src={skill.icon_url} alt="" className="pf-skill-icon" />}
-                            {skill.name}
-                          </span>
-                          <span className="pf-skill-pct" style={{ color }}>{skill.proficiency}%</span>
-                        </div>
-                        <div className="pf-skill-track">
-                          <div className="pf-skill-fill" style={{ width: `${Math.min(100, Math.max(0, skill.proficiency || 0))}%`, background: color }} />
-                        </div>
-                      </div>
+                      <span className="pf-skill-chip" key={skill.id || skill.name}>
+                        {skill.icon_url && <img src={skill.icon_url} alt="" className="pf-skill-icon" />}
+                        <span className="pf-skill-chip-name">{skill.name}</span>
+                      </span>
                     ))}
                   </div>
                 </article>

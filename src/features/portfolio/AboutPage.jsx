@@ -241,22 +241,13 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
                   ) : (
                     <div className="about-hero-portrait placeholder"><UserRound size={64} /></div>
                   )}
-                  <span className="about-chip chip-a">Azure AI</span>
-                  <span className="about-chip chip-e">Python</span>
-                  <span className="about-chip chip-g">Agentic AI</span>
-                  <span className="about-chip chip-f">FastAPI</span>
-                  <span className="about-chip chip-b">LangGraph</span>
-                  <span className="about-chip chip-c">RAG</span>
-                  <span className="about-chip chip-d">MCP</span>
-                </div>
-                <div className="about-mobile-chips" aria-hidden="true">
-                  <span className="about-chip">Azure AI</span>
-                  <span className="about-chip">Python</span>
-                  <span className="about-chip">Agentic AI</span>
-                  <span className="about-chip">FastAPI</span>
-                  <span className="about-chip">LangGraph</span>
-                  <span className="about-chip">RAG</span>
-                  <span className="about-chip">MCP</span>
+                  <div className="about-orbit" aria-hidden="true" style={{ '--n': 7 }}>
+                    {['Azure AI', 'Python', 'Agentic AI', 'FastAPI', 'LangGraph', 'RAG', 'MCP'].map((label, index) => (
+                      <span className="about-orbit-item" style={{ '--i': index }} key={label}>
+                        <span className="about-chip">{label}</span>
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

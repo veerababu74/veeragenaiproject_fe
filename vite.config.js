@@ -13,7 +13,10 @@ import { defineConfig } from 'vite'
  * See BACKENDS.md for which repository is behind each prefix.
  */
 const BACKENDS = {
-  '/api': 'http://localhost:8000',              // veeragenai_projects_be
+  // Core API: use the deployed backend so `npm run dev` works without starting
+  // veeragenai_projects_be locally. Switch back to http://localhost:8000 when
+  // you are developing against a local core API.
+  '/api': 'https://veeragenaiproject-be.vercel.app',
   '/orchestrator-api': 'http://localhost:8003', // agent_orchestration_backend
   '/agents-api': 'http://localhost:8004',       // veeragenaiproject_agents_be
   '/labs-api': 'http://localhost:8001',         // veeragenaiproject_be2
