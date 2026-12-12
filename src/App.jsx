@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BookOpen, ChevronDown, FolderKanban, House, LogOut, Menu, ShieldCheck, Sparkles, UserRound, X } from 'lucide-react'
+import AiLoader from './components/AiLoader'
 import BrandPanel from './components/BrandPanel'
 import AdminPanel from './features/admin/AdminPanel'
 import AuthPanel from './features/auth/AuthPanel'
@@ -106,7 +107,18 @@ function App() {
     navigate(`/${view}`)
   }
 
-  if (user === undefined) return <main className="session-loading"><Sparkles size={24} /> Veera AI</main>
+  if (user === undefined) {
+    return (
+      <AiLoader
+        variant="fullscreen"
+        messages={[
+          'Checking your session…',
+          'Warming up models…',
+          'Preparing Veera AI…',
+        ]}
+      />
+    )
+  }
 
   if (publicView === 'about') return <AboutPage authenticated={Boolean(user)} onLogin={() => showAuth('login')} onRegister={() => showAuth('register')} onOpenWorkspace={() => openWorkspace('projects')} onNavigate={navigate} />
 

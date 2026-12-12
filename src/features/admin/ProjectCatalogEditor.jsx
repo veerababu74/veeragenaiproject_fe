@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ChevronDown, ImagePlus, Link2, Plus, Save, Search, Trash2, Upload } from 'lucide-react'
+import AiLoader from '../../components/AiLoader'
 import { api } from '../../lib/api'
 import Pager from '../../components/Pager'
 
@@ -80,7 +81,7 @@ export default function ProjectCatalogEditor() {
     }
   }
 
-  if (!catalog) return <p className="editor-loading">Loading project catalog...</p>
+  if (!catalog) return <AiLoader variant="inline" message="Loading project catalog…" />
   const categories = [...new Set(catalog.projects.map((project) => project.category).filter(Boolean))]
   const term = search.trim().toLowerCase()
   // The original index is carried through the filter: it is what every update

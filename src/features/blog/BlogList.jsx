@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, FileText, Search } from 'lucide-react'
+import AiLoader from '../../components/AiLoader'
 import { api } from '../../lib/api'
 import './BlogList.css'
 
@@ -56,12 +57,14 @@ export default function BlogList({ onOpenPost, adminMode = false }) {
     }
   }
 
-  if (loading) return (
-    <div className="blog-empty">
-      <BookOpen size={30} />
-      <h3>Loading posts…</h3>
-    </div>
-  )
+  if (loading) {
+    return (
+      <AiLoader
+        variant="inline"
+        message="Loading blog posts…"
+      />
+    )
+  }
 
   if (error) return (
     <div className="blog-empty">

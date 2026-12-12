@@ -14,6 +14,7 @@ import {
   Sparkles,
   UserRound,
 } from 'lucide-react'
+import AiLoader from '../../components/AiLoader'
 import '../landing/LandingPage.css'
 import PortfolioChatbot from './PortfolioChatbot'
 import { PortfolioContact, PortfolioDetails } from './PortfolioSections'
@@ -161,7 +162,14 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
       </nav>
 
       {portfolio.loading && (
-        <div className="about-status"><Sparkles size={22} /> Loading profile…</div>
+        <AiLoader
+          variant="panel"
+          messages={[
+            'Loading profile…',
+            'Fetching experience & skills…',
+            'Preparing your story…',
+          ]}
+        />
       )}
 
       {!portfolio.loading && portfolio.error && (

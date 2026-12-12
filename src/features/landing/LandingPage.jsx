@@ -18,6 +18,7 @@ import {
   Star,
   Workflow,
 } from 'lucide-react'
+import AiLoader from '../../components/AiLoader'
 import { api } from '../../lib/api'
 import PortfolioChatbot from '../portfolio/PortfolioChatbot'
 import { PortfolioTeaser } from '../portfolio/PortfolioSections'
@@ -166,7 +167,18 @@ export default function LandingPage({ authenticated = false, onLogin, onRegister
     </main>
   )
 
-  if (!content) return <main className="landing-loading"><Sparkles size={26} /> Veera AI</main>
+  if (!content) {
+    return (
+      <AiLoader
+        variant="fullscreen"
+        messages={[
+          'Loading landing experience…',
+          'Fetching projects & capabilities…',
+          'Assembling your GenAI showcase…',
+        ]}
+      />
+    )
+  }
 
   const activeSlide = content.hero_slides[slide]
   const moveSlide = (direction) => setSlide((slide + direction + content.hero_slides.length) % content.hero_slides.length)
@@ -205,7 +217,7 @@ export default function LandingPage({ authenticated = false, onLogin, onRegister
           </button>
           <span className="landing-blog-reader-title">{blogPost?.title || 'Loading…'}</span>
         </div>
-        {blogLoading && <div className="landing-blog-loading"><BookOpen size={28} /><span>Loading…</span></div>}
+        {blogLoading && <AiLoader variant="inline" message="Loading post…" />}
         {blogPost && (
           <>
             {blogPost.cover_image_url && <img className="landing-blog-cover" src={blogPost.cover_image_url} alt={blogPost.cover_image_alt || blogPost.title} />}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Image, Plus, Save, Trash2 } from 'lucide-react'
+import AiLoader from '../../components/AiLoader'
 import { api } from '../../lib/api'
 
 const NEW_SLIDE = { eyebrow: 'NEW STORY', title: 'A new engineering story', description: 'Describe this story.', image_url: '', image_alt: 'Describe the image' }
@@ -52,7 +53,7 @@ export default function LandingEditor() {
     }
   }
 
-  if (!content) return <p className="editor-loading">Loading landing content...</p>
+  if (!content) return <AiLoader variant="inline" message="Loading landing content…" />
 
   return <form className="landing-editor" onSubmit={save}>
     <div className="editor-intro"><div><span>LANDING CONTENT</span><h2>Public experience</h2><p>Edit every public section and publish in one update.</p></div><Image size={30} /></div>

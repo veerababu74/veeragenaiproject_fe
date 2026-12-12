@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
+import AiLoader from '../../components/AiLoader'
 import { api } from '../../lib/api'
 import './BlogReader.css'
 
@@ -192,10 +193,7 @@ export default function BlogReader({ slug, onBack }) {
       </div>
 
       {loading && (
-        <div className="blog-reader-loading">
-          <div className="blog-reader-spinner" />
-          <span>Loading post…</span>
-        </div>
+        <AiLoader variant="inline" message="Loading post…" />
       )}
 
       {error && (
