@@ -142,18 +142,18 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
               rel="noopener noreferrer"
               className="about-nav-resume"
             >
-              <FileText size={15} /> See My Resume
+              <FileText size={15} /> <span className="about-nav-resume-label">Resume</span>
             </a>
           )}
           {authenticated ? (
             <button type="button" className="about-nav-primary" onClick={onOpenWorkspace}>
-              Open workspace <ArrowRight size={15} />
+              <span className="about-nav-primary-label">Open workspace</span> <ArrowRight size={15} />
             </button>
           ) : (
             <>
-              <button type="button" onClick={onLogin}>Sign in</button>
+              <button type="button" className="about-nav-signin" onClick={onLogin}>Sign in</button>
               <button type="button" className="about-nav-primary" onClick={onRegister}>
-                Register <ArrowRight size={15} />
+                <span className="about-nav-primary-label">Register</span> <ArrowRight size={15} />
               </button>
             </>
           )}
@@ -241,6 +241,15 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
                   <span className="about-chip chip-c">RAG</span>
                   <span className="about-chip chip-d">MCP</span>
                 </div>
+                <div className="about-mobile-chips" aria-hidden="true">
+                  <span className="about-chip">Azure AI</span>
+                  <span className="about-chip">Python</span>
+                  <span className="about-chip">Agentic AI</span>
+                  <span className="about-chip">FastAPI</span>
+                  <span className="about-chip">LangGraph</span>
+                  <span className="about-chip">RAG</span>
+                  <span className="about-chip">MCP</span>
+                </div>
               </div>
             </div>
           </section>
@@ -322,15 +331,6 @@ export default function AboutPage({ authenticated = false, onLogin, onRegister, 
                       <strong>{profile.location}</strong>
                     </div>
                   </div>
-                )}
-                {hasResume && (
-                  <a href={resumeView} target="_blank" rel="noopener noreferrer" className="pf-info-item">
-                    <span className="pf-info-icon"><FileText size={16} /></span>
-                    <div>
-                      <small>Resume</small>
-                      <strong>See My Resume ↗</strong>
-                    </div>
-                  </a>
                 )}
               </div>
 

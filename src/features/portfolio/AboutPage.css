@@ -13,7 +13,11 @@
 @keyframes aboutBlink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 
 /* ─── Page & sticky nav ─────────────────────────────────────── */
-.about-page { min-height: 100vh; }
+.about-page {
+  min-height: 100vh;
+  overflow-x: hidden;
+  width: 100%;
+}
 
 .about-progress {
   position: fixed;
@@ -48,10 +52,14 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
   color: var(--white);
   font: 700 15px 'Manrope', sans-serif;
   text-decoration: none;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .about-brand > span {
   width: 36px;
@@ -667,31 +675,93 @@
   font-weight: 700;
 }
 
+/* Mobile chip row is only shown below 900px */
+.about-mobile-chips { display: none; }
+
 /* ─── Responsive ────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .about-nav { grid-template-columns: 1fr auto; }
+  .about-nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 0 14px;
+  }
   .about-nav-links { display: none; }
-  .about-hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .about-nav-actions { gap: 6px; min-width: 0; }
+
+  .about-hero { padding: 48px 18px 90px; }
+  .about-hero-inner { grid-template-columns: 1fr; text-align: center; gap: 28px; }
   .about-hero-eyebrow { margin-inline: auto; }
   .about-hero-tags, .about-hero-actions, .about-hero-socials { justify-content: center; }
   .about-hero-lead { margin-inline: auto; }
-  .about-hero-visual { order: -1; }
-  .about-stats-bar { grid-template-columns: repeat(2, 1fr); }
+
+  .about-hero-visual {
+    order: -1;
+    width: 100%;
+    overflow: hidden;
+    padding: 18px 12px 8px;
+  }
+  .about-portrait-wrap {
+    position: relative;
+    width: min(220px, 58vw);
+    aspect-ratio: 1;
+    margin: 0 auto 14px;
+  }
+  .about-portrait-wrap > .about-chip { display: none; }
+  .about-mobile-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .about-mobile-chips .about-chip {
+    position: static;
+    animation: none;
+  }
+
+  .about-stats-bar {
+    width: min(calc(100% - 28px), 1180px);
+    grid-template-columns: repeat(2, 1fr);
+  }
   .about-stat { border-bottom: 1px solid var(--line); }
   .about-highlights-grid { grid-template-columns: 1fr; }
-  .about-resume-banner { grid-template-columns: 1fr; text-align: center; justify-items: center; }
-  .about-resume-actions { justify-content: center; }
+  .about-resume-banner {
+    width: min(calc(100% - 28px), 1180px);
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 22px;
+  }
+  .about-resume-actions,
+  .about-story-resume { justify-content: center; }
+  .about-page .pf-info-grid { grid-template-columns: 1fr; }
+  .about-page .pf-info-item strong { word-break: break-word; }
 }
 
 @media (max-width: 560px) {
-  .about-nav-actions button:not(.about-nav-primary):not(.about-nav-resume) { display: none; }
-  .about-brand { font-size: 13px; }
-  .about-story-card { padding: 20px; }
-  .about-chip.chip-a, .about-chip.chip-c, .about-chip.chip-f { left: -6%; }
-  .about-chip.chip-b, .about-chip.chip-d, .about-chip.chip-g { right: -6%; }
+  .about-nav {
+    height: 58px;
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .about-brand { font-size: 12px; gap: 8px; }
+  .about-brand > span { width: 32px; height: 32px; flex-shrink: 0; }
+  .about-nav-actions .about-nav-signin,
+  .about-nav-actions .about-nav-primary { display: none; }
+  .about-nav-actions .about-nav-resume {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+  .about-story-card { padding: 18px; }
+  .about-hero-actions { gap: 10px; }
+  .about-hero-btn { width: 100%; justify-content: center; }
+  .about-story-resume { width: 100%; }
+  .about-story-resume .about-hero-btn { width: 100%; }
   .resume-modal { padding: 10px; }
   .resume-modal-panel { height: 90vh; }
   .resume-fab { left: 14px; bottom: 14px; }
+  .pf-chatbot-root { right: 12px; bottom: 12px; }
 }
 
 /* ─── Reduced motion ────────────────────────────────────────── */
